@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbMove — Corridas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>UrbMove</h1>
+      <p id="info-passageiro">Carregando perfil...</p>
+    </div>
+    <button type="button" id="btn-sair">Sair</button>
+  </header>
+
+  <main class="container">
+    <div id="mensagem-feedback" class="feedback" role="alert" aria-live="polite"></div>
+
+    <section class="card">
+      <h2>Solicitar nova corrida</h2>
+
+      <form id="form-corrida" novalidate>
+        <div class="campo">
+          <label for="origem">Origem</label>
+          <div class="linha-gps">
+            <input type="text" id="origem" name="origem" placeholder="Endereço ou coordenadas" required />
+            <button type="button" id="btn-gps">Usar GPS</button>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="destino">Destino</label>
+          <input type="text" id="destino" name="destino" placeholder="Para onde você vai?" required />
+        </div>
+
+        <div class="campo">
+          <label for="distancia-km">Distância estimada (km)</label>
+          <input type="number" id="distancia-km" name="distancia_km" step="0.1" min="0.1" placeholder="Ex.: 5.4" required />
+        </div>
+
+        <button type="submit" id="btn-solicitar-corrida">Solicitar corrida</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Corrida ativa</h2>
+      <div id="corrida-ativa">
+        <p>Nenhuma corrida ativa no momento.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Histórico de corridas</h2>
+      <div id="historico-corridas">
+        <p>Nenhuma corrida registrada ainda.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/corridas.js"></script>
+</body>
+</html>
