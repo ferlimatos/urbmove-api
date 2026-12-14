@@ -131,3 +131,6 @@ def obter_perfil():
         return jsonify({"erro": "Usuário não encontrado"}), 404
     
     return jsonify({"id": usuario["id"],"nome": usuario["nome"],"email": usuario["email"]}), 200
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)
