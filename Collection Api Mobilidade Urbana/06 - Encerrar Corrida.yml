@@ -1,0 +1,21 @@
+info:
+  name: 06 - Encerrar Corrida
+  type: http
+  seq: 10
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/corridas"
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk3Mjg3NDMyfQ.aWcTG--6D1895cSocgHV5mvKx2gP6Pr_hllCJ86Z0O0
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

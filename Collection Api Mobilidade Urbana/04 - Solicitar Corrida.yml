@@ -1,0 +1,26 @@
+info:
+  name: 04 - Solicitar Corrida
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{baseUrl}}/corridas"
+  body:
+    type: json
+    data: |-
+      {
+        "origem":"Goiania",
+        "destino":"Trindade",
+        "distancia_km":"20.5"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk3MjgxNTA3fQ.EibYr6v74GMz8xP9xEOllAZfsnf8R9cc93ZTLxSM1rQ
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
