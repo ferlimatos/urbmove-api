@@ -124,7 +124,7 @@ def obter_perfil():
     if not usuario_id:
         return jsonify({"erro": "Token ausente, inválido ou expirado"}), 401
     
-    # Busca o usuário na lista pelo ID extraído do token
+    #busca o usuário na lista pelo ID extraído do token
     usuario = next((u for u in usuarios if u["id"] == usuario_id), None)
     
     if not usuario:
