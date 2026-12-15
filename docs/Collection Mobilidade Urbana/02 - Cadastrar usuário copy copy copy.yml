@@ -1,0 +1,25 @@
+info:
+  name: 02 - Cadastrar usuário copy copy copy
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/usuarios"
+  body:
+    type: json
+    data: |-
+      {
+        "nome": "Mar1ia",
+        "email": "maria@email.com",
+        "senha": "Python2026@",
+        "confirmar_senha": "Python2026@"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
