@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from dados import corridas, usuarios
+from dados import corridas
 from auth.autenticacao import obter_usuario_logado
 
 corridas_bp = Blueprint("corridas", __name__)
@@ -7,31 +7,30 @@ corridas_bp = Blueprint("corridas", __name__)
 
 @corridas_bp.route("/corridas", methods=["POST"])
 def solicitar_corrida():
-    
     usuario_id = obter_usuario_logado()
     if not usuario_id:
         return jsonify({"erro": "Token ausente, inválido ou expirado"}), 401
 
-    #verifica se já existe corrida "em andamento"para este usuário
-    corrida_ativa = any(c["usuario_id"] == usuario_id and c["status"] == "EM_ANDAMENTO"
+    # verifica se já existe corrida "em andamento" para este usuário
+    corrida_ativa = any(
+        c["usuario_id"] == usuario_id and c["status"] == "EM_ANDAMENTO"
         for c in corridas
     )
     if corrida_ativa:
         return jsonify({"erro": "Você já possui uma corrida em andamento"}), 409
 
-    #validação dados
+    # validação dados
     dados = request.get_json(silent=True)
     if not isinstance(dados, dict):
         return jsonify({"erro": "Dados inválidos"}), 400
 
     origem = str(dados.get("origem", "")).strip()
     destino = str(dados.get("destino", "")).strip()
-    distancia_km = dados.get("distancia_km")
 
     if not origem or not destino:
         return jsonify({"erro": "Origem e destino são obrigatórios"}), 400
 
-    #verifica se a distacia é um numero 
+    # verifica se a distância é um número
     try:
         distancia_km = float(dados.get("distancia_km", 0))
         if distancia_km <= 0:
@@ -39,7 +38,7 @@ def solicitar_corrida():
     except (ValueError, TypeError):
         return jsonify({"erro": "A distância em km deve ser um número positivo"}), 400
     
-    #calcular corrida: valor = 5.00 + (distancia_km * 2.50)
+    # calcular corrida: valor = 5.00 + (distancia_km * 2.50)
     valor = round(5.00 + (float(distancia_km) * 2.50), 2)
 
     nova_corrida = {
@@ -56,6 +55,7 @@ def solicitar_corrida():
 
     return jsonify(nova_corrida), 201
 
+
 @corridas_bp.route("/corridas", methods=["GET"])
 def listar_corridas():
     usuario_id = obter_usuario_logado()
@@ -66,6 +66,7 @@ def listar_corridas():
 
     return jsonify(minhas_corridas), 200
 
+
 @corridas_bp.route("/corridas", methods=["PATCH"])
 def encerrar_corrida():
     usuario_id = obter_usuario_logado()
@@ -75,6 +76,10 @@ def encerrar_corrida():
     for corrida in corridas:
         if corrida["usuario_id"] == usuario_id and corrida["status"] == "EM_ANDAMENTO":
             corrida["status"] = "FINALIZADA"
-            return jsonify({"id": corrida["id"],"status": corrida["status"],"valor_total": corrida["valor"]}), 200
+            return jsonify({
+                "id": corrida["id"],
+                "status": corrida["status"],
+                "valor_total": corrida["valor"]
+            }), 200
         
     return jsonify({"erro": "Nenhuma corrida em andamento encontrada"}), 404
