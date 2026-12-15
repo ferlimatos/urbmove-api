@@ -1,0 +1,21 @@
+info:
+  name: 05 - Listar Corrida
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{baseUrl}}/corridas"
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk3Mjg2NjcyfQ.RSgbXVeSnVHPgt29Sitj0n_Q-4_cC9q5DbGum_Yljw0
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

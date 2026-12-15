@@ -1,0 +1,244 @@
+:root {
+  --cor-fundo: #f4f6f9;
+  --cor-superficie: #ffffff;
+  --cor-primaria: #1e40af;
+  --cor-primaria-hover: #1d4ed8;
+  --cor-secundaria: #475569;
+  --cor-secundaria-hover: #334155;
+  --cor-texto: #0f172a;
+  --cor-texto-suave: #475569;
+  --cor-borda: #cbd5e1;
+  --cor-erro-fundo: #fee2e2;
+  --cor-erro-texto: #991b1b;
+  --cor-erro-borda: #fca5a5;
+  --cor-sucesso-fundo: #dcfce7;
+  --cor-sucesso-texto: #166534;
+  --cor-sucesso-borda: #86efac;
+  --cor-info-fundo: #e0f2fe;
+  --cor-info-texto: #075985;
+  --cor-info-borda: #7dd3fc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Cabeçalho exclusivo de corridas.html */
+.topo {
+  background-color: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.topo h1 {
+  font-size: 1.25rem;
+  color: var(--cor-primaria);
+}
+
+.topo p {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+/* Container principal */
+.container {
+  max-width: 480px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+/* Na tela de corridas, os cards internos cuidam do fundo */
+body:has(.topo) .container {
+  max-width: 680px;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0 1rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: var(--cor-texto);
+}
+
+.container > p {
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Cards de seção em corridas.html */
+.card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+/* Formulários e campos */
+.campo {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--cor-texto);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+}
+
+/* Linha de origem + botão GPS */
+.linha-gps {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.linha-gps input {
+  flex: 1;
+}
+
+/* Botões */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+form > button[type="submit"] {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--cor-primaria-hover);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#btn-sair,
+#btn-gps {
+  background-color: var(--cor-secundaria);
+  white-space: nowrap;
+}
+
+#btn-sair:hover:not(:disabled),
+#btn-gps:hover:not(:disabled) {
+  background-color: var(--cor-secundaria-hover);
+}
+
+/* Alertas de feedback */
+.feedback {
+  display: none;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+}
+
+.feedback.visivel {
+  display: block;
+}
+
+.feedback.erro {
+  background-color: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+  border-color: var(--cor-erro-borda);
+}
+
+.feedback.sucesso {
+  background-color: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso-texto);
+  border-color: var(--cor-sucesso-borda);
+}
+
+.feedback.info {
+  background-color: var(--cor-info-fundo);
+  color: var(--cor-info-texto);
+  border-color: var(--cor-info-borda);
+}
+
+/* Links de navegação entre cadastro e login */
+.rodape-link {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.rodape-link a {
+  color: var(--cor-primaria);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rodape-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .container {
+    margin: 1rem;
+    padding: 1.25rem;
+  }
+
+  .linha-gps {
+    flex-direction: column;
+  }
+}
